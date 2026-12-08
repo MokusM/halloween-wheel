@@ -1,0 +1,71 @@
+$font: 'Fira Sans Condensed', 'Arial Narrow', sans-serif;
+$display: 'Old Standard TT', Georgia, serif;
+
+$night: #090b1a;
+$bone: #f3e6c4;
+$muted: #bcb5dc;
+$amber: #ffc45e;
+$amber-deep: #e2882a;
+$emerald: #4dffb0;
+$plum-ink: #2a1230;
+$ink: #240b22;
+$ink-deep: #10040e;
+$cream: #ffeeb8;
+
+$gold-light: #f3d892;
+$plum-rim: #4a1442;
+
+$face-gold: linear-gradient(180deg, #fffbe8 6%, #ffe08a 38%, #f6a63c 64%, #b9561a 96%);
+$face-bone: linear-gradient(180deg, #fff5da 4%, #f1ddb2 38%, #dcc394 58%, #b9d9a6 76%, #5cf0ac 96%);
+
+@mixin stacked {
+	@media (max-aspect-ratio: 3/2) {
+		@content;
+	}
+}
+
+@mixin hero-stacked {
+	@media (max-aspect-ratio: 3/2), (max-height: 599px) and (max-width: 900px) {
+		@content;
+	}
+}
+
+@mixin narrow {
+	@include stacked {
+		@container (max-width: 48em) {
+			@content;
+		}
+	}
+}
+
+@mixin poster {
+	border: 2px solid #b98a3a;
+	background: radial-gradient(120% 90% at 50% 0%, rgba(#4a1a45, 0.94) 0%, rgba(#1d1535, 0.94) 55%, rgba($night, 0.96) 100%);
+	box-shadow:
+		inset 0 0 0 0.4em rgba($night, 0.85),
+		inset 0 0 0 calc(0.4em + 1px) rgba(#f3d892, 0.45),
+		0 1.2em 2.6em rgba(0, 0, 0, 0.6);
+}
+
+@mixin outline($size, $glow: $emerald) {
+	text-shadow:
+		$size 0 0 $ink,
+		-$size 0 0 $ink,
+		0 $size 0 $ink,
+		0 (-$size) 0 $ink,
+		$size * 0.7 $size * 0.7 0 $ink,
+		-$size * 0.7 $size * 0.7 0 $ink,
+		$size * 0.7 (-$size * 0.7) 0 $ink,
+		-$size * 0.7 (-$size * 0.7) 0 $ink,
+		0 $size * 2.2 0 $ink-deep,
+		0 $size * 3 $size * 6 rgba(0, 0, 0, 0.7),
+		0 0 $size * 14 rgba($glow, 0.32);
+}
+
+@mixin numeral($color: $cream, $glow: $emerald) {
+	@include outline(0.04em, $glow);
+
+	color: $color;
+	font-weight: 900;
+	font-variant-numeric: tabular-nums;
+}

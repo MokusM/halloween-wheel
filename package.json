@@ -1,0 +1,33 @@
+{
+	"name": "midnight-wheel",
+	"private": true,
+	"version": "0.1.0",
+	"type": "module",
+	"description": "Midnight Wheel — Halloween promo page with a wheel of fortune on PixiJS.",
+	"scripts": {
+		"dev": "nuxt dev --port 5193",
+		"generate": "nuxt generate",
+		"preview": "nuxt preview --port 5193",
+		"lint": "eslint .",
+		"postinstall": "nuxt prepare"
+	},
+	"engines": {
+		"node": ">=22"
+	},
+	"dependencies": {
+		"@fontsource/fira-sans-condensed": "^5.3.1",
+		"@fontsource/old-standard-tt": "^5.3.1",
+		"@vueuse/core": "^15.1.0",
+		"@vueuse/nuxt": "^15.1.0",
+		"gsap": "^3.15.1",
+		"nuxt": "^4.7.0",
+		"pixi.js": "^8.23.0",
+		"vue": "^3.5.46"
+	},
+	"devDependencies": {
+		"@nuxt/eslint": "^1.17.0",
+		"eslint": "^10.16.0",
+		"sass-embedded": "^1.108.2",
+		"sharp": "^0.35.6"
+	}
+}
