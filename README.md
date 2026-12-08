@@ -2,7 +2,7 @@
 
 Концепт геловінської промо-сторінки з колесом фортуни: перший екран, кроки, колесо зі станами, рівні, призи, фінал.
 
-Жива сторінка: https://mokusm.github.io/halloween-wheel/
+Жива сторінка: https://mokusm.github.io/halloween-wheel/, англійською — https://mokusm.github.io/halloween-wheel/?lang=en
 
 ## Стек
 
@@ -20,7 +20,7 @@ Nuxt 4 (статична збірка), Vue 3, SCSS, GSAP + ScrollTrigger, PixiJ
 ## Як влаштовано
 
 - `app/app.vue` — порядок секцій.
-- `app/components/HeroSection.vue` — перший екран: крихти, летеринг, підзаголовок, кнопка до колеса, правила.
+- `app/components/HeroSection.vue` — перший екран: крихти, перемикач мови, летеринг, підзаголовок, кнопка до колеса, правила.
 - `app/components/WheelSection.vue` — колесо з лічильниками, таймерами, станами, історією й модалкою призу.
 - `app/components/StepsSection.vue`, `TiersSection.vue`, `PrizesSection.vue`, `FooterSection.vue` — решта секцій.
 - `app/components/SectionShell.vue` — оболонка звичайної секції: фон, заголовок, поява.
@@ -35,7 +35,8 @@ Nuxt 4 (статична збірка), Vue 3, SCSS, GSAP + ScrollTrigger, PixiJ
 - `app/scene/createHost.js` — ведучий на сітці вершин: дихання, рука, ліхтар, поли фрака.
 - `app/composables/useWheelGame.js` — стан гри: спіни, ліміт на день, пауза, історія.
 - `app/composables/useReveal.js` — поява блоків на прокрутці.
-- `app/constants/` — тексти, сектори колеса, налаштування гри.
+- `app/constants/` — тексти обох мов, сектори колеса, налаштування гри.
+- `app/utils/language.js` — мова сторінки: `?lang=en` вмикає англійську, інакше українська. Перемикач — у правому верхньому куті першого екрана.
 
 Розкладка залежить від пропорцій екрана, а не від ширини: вертикальна, коли вікно не ширше за 3:2. На планшеті кроки й рівні стоять у ряд, на телефоні кроки — слайдер. Зі спокійною версією (`prefers-reduced-motion`) сцени нерухомі, оберт показує результат одразу.
 

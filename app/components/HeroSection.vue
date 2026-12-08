@@ -2,11 +2,12 @@
 	<section ref="root" class="hero" :class="{ 'hero--ready': ready }" :style="stage">
 		<PixiScene ref="view" :create="createHeroScene" :options="() => ({ onLayout: place })" @ready="start" />
 		<div class="hero__shade"></div>
-		<nav ref="crumbs" class="hero__crumbs" aria-label="Breadcrumbs">
+		<nav ref="crumbs" class="hero__crumbs" :aria-label="HERO.crumbsLabel">
 			<a href="#">{{ HERO.crumbs[0] }}</a>
 			<span>/</span>
 			<span>{{ HERO.crumbs[1] }}</span>
 		</nav>
+		<a ref="language" class="hero__language" :href="HERO.language.href" :hreflang="HERO.language.lang" :lang="HERO.language.lang" :aria-label="HERO.language.label">{{ HERO.language.short }}</a>
 		<div ref="content" class="hero__content">
 			<h1 class="hero__title">
 				<img src="~/assets/img/title.webp" :alt="HERO.title" width="1100" height="633" />
@@ -26,6 +27,7 @@ import { createHeroScene } from '~/scene/createHeroScene';
 const root = ref(null);
 const view = ref(null);
 const crumbs = ref(null);
+const language = ref(null);
 const content = ref(null);
 const ready = ref(false);
 const stage = ref({});
@@ -45,7 +47,7 @@ const start = () => {
 	context = gsap.context(() => {
 		const [title, ...rest] = content.value.children;
 		gsap.from(title, { opacity: 0, scale: 0.84, y: 40, filter: 'blur(14px)', duration: 1.3, ease: 'power3.out', delay: 0.35, clearProps: 'filter' });
-		gsap.from([crumbs.value, ...rest], { opacity: 0, y: 26, duration: 0.8, ease: 'power2.out', stagger: 0.12, delay: 0.9 });
+		gsap.from([crumbs.value, language.value, ...rest], { opacity: 0, y: 26, duration: 0.8, ease: 'power2.out', stagger: 0.12, delay: 0.9 });
 		gsap.fromTo(
 			content.value,
 			{ opacity: 1, yPercent: 0 },
@@ -89,13 +91,11 @@ onBeforeUnmount(() => context?.revert());
 	}
 }
 
-.hero__crumbs {
+.hero__crumbs,
+.hero__language {
 	position: absolute;
 	top: clamp(12px, 1.8vh, 28px);
-	left: clamp(16px, 6.5vw, 200px);
 	z-index: 1;
-	display: flex;
-	gap: 0.5em;
 	color: $muted;
 	font-size: clamp(12px, 0.84vw, 22px);
 	font-weight: 500;
@@ -106,9 +106,33 @@ onBeforeUnmount(() => context?.revert());
 	.hero--ready & {
 		opacity: 1;
 	}
+}
+
+.hero__crumbs {
+	left: clamp(16px, 6.5vw, 200px);
+	display: flex;
+	gap: 0.5em;
 
 	a {
 		text-underline-offset: 0.2em;
+	}
+}
+
+.hero__language {
+	right: clamp(16px, 6.5vw, 200px);
+	color: $gold-light;
+	font-weight: 800;
+	letter-spacing: 0.12em;
+	text-decoration: none;
+	text-shadow:
+		0 1px 2px rgba($night, 0.9),
+		0 0 0.8em rgba($night, 0.95),
+		0 0 1.6em rgba($night, 0.8);
+	transition: color 0.2s;
+
+	&:hover,
+	&:focus-visible {
+		color: #fff;
 	}
 }
 

@@ -3,7 +3,7 @@ import { Application, TilingSprite } from 'pixi.js';
 export const FONT = 'Fira Sans Condensed';
 
 export const loadFonts = () =>
-	Promise.all([document.fonts.load(`900 40px "${FONT}"`, 'Спін 100'), document.fonts.load(`700 20px "${FONT}"`, 'БАЛІВ')]);
+	Promise.all([document.fonts.load(`900 40px "${FONT}"`, 'Спін Spin 100'), document.fonts.load(`700 20px "${FONT}"`, 'БАЛІВ POINTS')]);
 
 export const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 
